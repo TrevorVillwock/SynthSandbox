@@ -150,6 +150,7 @@ let running = false;
 function start() {
 	Tone.Transport.start();
 	updateSettings();
+	setMainVolume()
 	sawSynth.start();
 	running = true;
 	draw();
