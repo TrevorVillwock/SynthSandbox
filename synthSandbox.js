@@ -69,8 +69,10 @@ window.onload = () => {
 		} else if (event.key === " ") {
 			if (running === true) {
 				stop()
+				console.log(clock)
 			} else {
 				start()
+				console.log(clock)
 			}
 		}
 	});
@@ -87,17 +89,32 @@ const sawSynth = new Tone.AMOscillator({
 	frequency: 100,
 	type: "sawtooth64",
 	modulationType: "sine",
-	harmonicity: 1
+	harmonicity: 3,
+	debug: true,
 });
+console.log(sawSynth)
 
 console.log("Below is the sawSynth waveform as an array")
-let sawSynthArray;
-let temp = sawSynth.asArray().then((data) => {
-	console.log(data)
-	for (let i = 0; i < 100; ++i){
-		console.log(data[i])
-	}
-})
+let sawSynthArray = sawSynth.asArray();
+function sawSynthDraw() {
+	let none = sawSynth.asArray().then((data) => {
+		console.log(data.length)
+		for (let i = 0; i < data.length; ++i){
+			// console.log(data[i])
+
+			let x = (i/3.4);
+			let y = ((data[i]+1)*75);
+
+		
+			draw(x, y);
+			sleep(2000);
+		}
+	})
+	return none
+	
+}
+
+sawSynthDraw();
 
 const autoFilter = new Tone.AutoFilter("4n", 100, 5).start();
 const filter = new Tone.Filter(2000, "lowpass");
@@ -153,7 +170,6 @@ function start() {
 	setMainVolume()
 	sawSynth.start();
 	running = true;
-	draw();
 }
 
 // Run when the stop button is clicked
@@ -205,7 +221,7 @@ function updateSettings() {
 			setVibratoRange();
 		}, "4n", "0s");
 	} else {
-		console.log("normal");
+		// console.log("normal");
 		clock = Tone.Transport.scheduleRepeat(() => {
 			setVibratoRange();
 		}, "4n", "0s");
@@ -241,7 +257,7 @@ function setVibratoFreq() {
 }
 
 function setSpeed() {
-	console.log("setSpeed");
+	// console.log("setSpeed");
 	if (!randomSpeed) {
 		speedNumber.value = Math.round(speedSlider.value);
 		Tone.Transport.bpm.value = speedSlider.value;
@@ -277,7 +293,8 @@ function setAMFreq() {
 	modulator oscillators. A harmonicity of 1 gives both oscillators 
 	the same frequency. Harmonicity = 2 means a change of an octave. */
 	sawSynth.set({ harmonicity: amSlider.value });
-	console.log("amSlider.value: " + amSlider.value);
+	console.log(clock)
+	// console.log("amSlider.value: " + amSlider.value);
 }
 
 function setDelayTime() {
